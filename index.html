@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luyện toán cấp 2</title>
+<meta name="claude:search" content="Trang luyện toán cho học sinh lớp 6 đến lớp 9. Học sinh chọn lớp, đọc tóm tắt bài học, làm trắc nghiệm 5 câu, xem điểm và lời giải rồi sao chép kết quả gửi thầy cô. Giao diện giấy ô ly, mực tím. Math quiz, middle school practice.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17153a);--line:light-dark(#e4e1f7,#262357);--ink:light-dark(#221f55,#f0eeff);--card:light-dark(#ffffff,#211e4d);--edge:light-dark(#aaa4dd,#6660ad);--main:light-dark(#3d35a0,#b9b2ff);--on:light-dark(#ffffff,#17153a);--red:light-dark(#c8102e,#ff8b98);--ok:light-dark(#0b6b57,#7fe0c6);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}
+button{min-height:44px;cursor:pointer;border-radius:8px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+.in{max-width:920px;margin:auto;padding-inline:16px}
+.go{background:var(--main);color:var(--on);border:0;padding:10px 22px;font-weight:600}
+.alt{background:var(--card);border:2px solid var(--main);color:var(--main);padding:8px 20px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:#3d35a0;color:#fff}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,270px);gap:24px;align-items:center;padding-block:26px}
+h1{font-size:clamp(32px,6vw,50px);font-weight:800}
+header p{margin:10px 0 18px;max-width:34em}
+header label{display:block;font-weight:600;margin-bottom:6px}
+header input{width:100%;max-width:340px;min-height:46px;border:0;border-radius:8px;padding:8px 14px;background:#fff;color:#221f55}
+header svg{width:100%;max-height:270px}
+@media(max-width:600px){header .in{grid-template-columns:minmax(0,1fr) 112px;gap:12px}}
+</style>
+<header><div class="in">
+<div>
+<h1>Luyện toán cấp 2</h1>
+<p>Chọn lớp, đọc bài tóm tắt rồi làm 5 câu trắc nghiệm.</p>
+<label for="ten">Họ tên và lớp của em</label>
+<input id="ten" maxlength="60" autocomplete="off" placeholder="Ví dụ: Minh Anh 7A2">
+</div>
+<svg viewBox="30 -30 220 240" role="img" aria-label="Tam giác vuông cạnh 3, 4, 5 và ba hình vuông dựng trên các cạnh">
+<path d="M100 60V120H40V60Z" fill="#ff8b98"/><path d="M100 120H180V200H100Z" fill="#8fd8ff"/><path d="M100 60L180 120L240 40L160-20Z" fill="#ffd23f"/><path d="M100 60V120H180Z" fill="#fff"/><path d="M100 108H112V120" fill="none" stroke="#3d35a0" stroke-width="2"/>
+<g fill="#221f55" font-size="24" font-weight="800" text-anchor="middle" font-family="Be Vietnam Pro,sans-serif"><text x="70" y="98">9</text><text x="140" y="168">16</text><text x="170" y="58">25</text></g>
+</svg>
+</div></header>
+
+<style>
+main{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/24px 24px;padding-block:28px 64px;min-height:60vh}
+#lop{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+#lop button{background:var(--card);border:2px solid var(--edge);font-weight:600;padding:8px 4px}
+#lop [aria-pressed=true]{background:var(--main);border-color:var(--main);color:var(--on)}
+#ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+#ds button{background:var(--card);border:2px solid var(--edge);text-align:left;padding:20px}
+#ds button:hover{border-color:var(--main)}
+#ds b{display:block;font-size:21px;line-height:1.25;margin-bottom:8px}
+.box{background:var(--card);border:2px solid var(--edge);border-radius:8px;padding:20px;margin-block:16px}
+#bai h2{font-size:clamp(26px,5vw,36px);margin-top:20px}
+.box h3{font-size:19px;margin-bottom:8px}.box p{margin:8px 0}
+fieldset{border:0;padding:0;margin:0}legend{font-weight:600;font-size:18px;padding:0;margin-bottom:12px}
+.ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.ops label{display:flex;gap:10px;align-items:center;min-height:48px;border:2px solid var(--edge);border-radius:8px;padding:8px 14px;cursor:pointer}
+.ops label:has(:checked){border-color:var(--main);box-shadow:inset 0 0 0 1px var(--main)}
+.ops input{width:20px;height:20px;accent-color:var(--main);flex:none}
+.ops .dung{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok);color:var(--ok);font-weight:600}
+.ops .sai{border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red);color:var(--red)}
+.ops em{margin-left:auto;font-style:normal;font-size:14px}
+.hang{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#nhac{color:var(--red);font-weight:600}
+#diem{font-size:52px;font-weight:800;line-height:1;color:var(--red)}
+sup{line-height:0}
+</style>
+<main><div class="in">
+<section id="chon">
+<div id="lop" role="group" aria-label="Chọn lớp"></div>
+<div id="ds"></div>
+</section>
+<section id="bai" hidden>
+<button class="alt" id="ve">Về danh sách bài</button>
+<h2 id="tua" tabindex="-1"></h2>
+<div class="box"><h3>Cần nhớ</h3><div id="nho"></div></div>
+<div class="box" id="kq" hidden tabindex="-1">
+<div id="diem"></div><p id="loi"></p>
+<div class="hang"><button class="go" id="chep">Sao chép kết quả gửi thầy cô</button><button class="alt" id="lai">Làm lại</button></div>
+<p id="tin" role="status"></p>
+</div>
+<form id="de"><div id="cau"></div><div class="hang"><button class="go" id="nop">Nộp bài</button><span id="nhac" role="status"></span></div></form>
+</section>
+</div></main>
+
+<script>
+/* =====================================================================
+   PHẦN THẦY CÔ SỬA: NỘI DUNG BÀI HỌC
+   - Mỗi câu hỏi là một dòng:
+     ["Câu hỏi", "ĐÁP ÁN ĐÚNG", "sai 1", "sai 2", "sai 3", "Lời giải"],
+   - Đáp án đúng LUÔN viết đầu tiên, trang web sẽ tự xáo trộn khi hiện ra.
+   - Số mũ: x<sup>2</sup>. Trong câu chữ, không dùng dấu nháy kép ".
+   - Muốn thêm bài: chép nguyên một khối { ... }, dán xuống dưới, đổi "ma".
+   ===================================================================== */
+const BAI = [
+{ ma:"l6-uoc-boi", lop:6, ten:"Ước chung và bội chung",
+  nho:"<p><b>ƯCLN:</b> phân tích ra thừa số nguyên tố, lấy thừa số <b>chung</b> với số mũ <b>nhỏ nhất</b>.</p><p><b>BCNN:</b> lấy thừa số <b>chung và riêng</b> với số mũ <b>lớn nhất</b>.</p><p>Ví dụ: 12 = 2<sup>2</sup>·3 và 18 = 2·3<sup>2</sup>, nên ƯCLN = 2·3 = 6 và BCNN = 2<sup>2</sup>·3<sup>2</sup> = 36.</p>",
+  cau:[
+  ["ƯCLN(24, 36) bằng bao nhiêu?","12","6","24","72","24 = 2<sup>3</sup>·3 và 36 = 2<sup>2</sup>·3<sup>2</sup>, nên ƯCLN = 2<sup>2</sup>·3 = 12."],
+  ["BCNN(6, 8) bằng bao nhiêu?","24","48","2","14","6 = 2·3 và 8 = 2<sup>3</sup>, nên BCNN = 2<sup>3</sup>·3 = 24."],
+  ["Số nào sau đây là số nguyên tố?","29","21","27","39","29 chỉ có hai ước là 1 và 29. Các số 21, 27, 39 đều chia hết cho 3."],
+  ["Phân tích 60 ra thừa số nguyên tố.","2<sup>2</sup>·3·5","2·3·10","4·3·5","2·3<sup>2</sup>·5","60 = 4·15 = 2<sup>2</sup>·3·5. Các số 4 và 10 không phải số nguyên tố."],
+  ["Chia đều 18 bút và 30 vở thành các phần quà giống nhau. Nhiều nhất được bao nhiêu phần?","6","3","9","90","Số phần nhiều nhất là ƯCLN(18, 30) = 2·3 = 6."],
+  ]},
+{ ma:"l6-so-nguyen", lop:6, ten:"Cộng, trừ, nhân số nguyên",
+  nho:"<p><b>Cộng khác dấu:</b> lấy số lớn trừ số nhỏ (bỏ dấu), giữ dấu của số có phần số lớn hơn.</p><p><b>Trừ:</b> đổi thành cộng với số đối, a − b = a + (−b).</p><p><b>Nhân:</b> cùng dấu ra dương, khác dấu ra âm.</p><p>Ví dụ: −7 + 3 = −4; 5 − (−2) = 7; (−3)·4 = −12.</p>",
+  cau:[
+  ["Tính: −15 + 8","−7","7","−23","23","15 − 8 = 7, giữ dấu trừ của −15 nên kết quả là −7."],
+  ["Tính: 6 − (−9)","15","−3","3","−15","6 − (−9) = 6 + 9 = 15."],
+  ["Tính: (−4)·(−5)","20","−20","−9","9","Hai số cùng dấu nhân nhau ra số dương: 4·5 = 20."],
+  ["Nhiệt độ buổi sáng là −3°C, đến trưa tăng thêm 10°C. Buổi trưa là bao nhiêu độ?","7°C","13°C","−13°C","−7°C","−3 + 10 = 7."],
+  ["Tìm x, biết x + 12 = 5.","x = −7","x = 7","x = 17","x = −17","x = 5 − 12 = −7."],
+  ]},
+{ ma:"l7-so-huu-ti", lop:7, ten:"Phép tính với số hữu tỉ",
+  nho:"<p><b>Cộng, trừ:</b> quy đồng mẫu số rồi cộng, trừ tử số.</p><p><b>Chia:</b> nhân với số nghịch đảo.</p><p><b>Lũy thừa:</b> x<sup>m</sup>·x<sup>n</sup> = x<sup>m+n</sup> và (x<sup>m</sup>)<sup>n</sup> = x<sup>m·n</sup>.</p><p>Ví dụ: 1/2 − 2/3 = 3/6 − 4/6 = −1/6.</p>",
+  cau:[
+  ["Tính: 1/3 + 1/4","7/12","2/7","1/12","5/12","1/3 + 1/4 = 4/12 + 3/12 = 7/12."],
+  ["Tính: (−2/5) : (4/15)","−3/2","3/2","−8/75","−2/3","(−2/5)·(15/4) = −30/20 = −3/2."],
+  ["Viết 2<sup>3</sup>·2<sup>4</sup> dưới dạng một lũy thừa.","2<sup>7</sup>","2<sup>12</sup>","4<sup>7</sup>","4<sup>12</sup>","Nhân hai lũy thừa cùng cơ số: giữ cơ số, cộng số mũ, 3 + 4 = 7."],
+  ["Tính: (−1/2)<sup>3</sup>","−1/8","1/8","−3/2","−1/6","(−1/2)·(−1/2)·(−1/2) = −1/8."],
+  ["Tìm x, biết x − 3/4 = 1/2.","x = 5/4","x = −1/4","x = 2/3","x = 1/4","x = 1/2 + 3/4 = 2/4 + 3/4 = 5/4."],
+  ]},
+{ ma:"l7-tam-giac", lop:7, ten:"Góc trong tam giác",
+  nho:"<p>Tổng ba góc của một tam giác bằng <b>180°</b>.</p><p><b>Góc ngoài</b> bằng tổng hai góc trong không kề với nó.</p><p><b>Tam giác cân</b> có hai góc ở đáy bằng nhau.</p><p>Ví dụ: tam giác có góc 50° và 60° thì góc còn lại là 180° − 50° − 60° = 70°.</p>",
+  cau:[
+  ["Tam giác ABC có góc A = 70°, góc B = 45°. Góc C bằng bao nhiêu?","65°","75°","115°","55°","180° − 70° − 45° = 65°."],
+  ["Tam giác vuông có một góc nhọn 35°. Góc nhọn còn lại là bao nhiêu?","55°","145°","65°","45°","Hai góc nhọn của tam giác vuông cộng lại bằng 90°: 90° − 35° = 55°."],
+  ["Tam giác ABC cân tại A, góc A = 40°. Góc B bằng bao nhiêu?","70°","40°","100°","140°","Góc B = góc C = (180° − 40°) : 2 = 70°."],
+  ["Tam giác ABC có góc A = 60°, góc B = 50°. Góc ngoài tại đỉnh C bằng bao nhiêu?","110°","70°","120°","130°","Góc ngoài tại C bằng góc A + góc B = 60° + 50° = 110°."],
+  ["Mỗi góc của tam giác đều bằng bao nhiêu?","60°","45°","90°","30°","Ba góc bằng nhau nên mỗi góc là 180° : 3 = 60°."],
+  ]},
+{ ma:"l8-hang-dang-thuc", lop:8, ten:"Hằng đẳng thức đáng nhớ",
+  nho:"<p>(a + b)<sup>2</sup> = a<sup>2</sup> + 2ab + b<sup>2</sup></p><p>(a − b)<sup>2</sup> = a<sup>2</sup> − 2ab + b<sup>2</sup></p><p>a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b)</p><p>Ví dụ: (x + 5)<sup>2</sup> = x<sup>2</sup> + 10x + 25.</p>",
+  cau:[
+  ["Khai triển (x + 3)<sup>2</sup>.","x<sup>2</sup> + 6x + 9","x<sup>2</sup> + 9","x<sup>2</sup> + 3x + 9","x<sup>2</sup> + 6x + 6","x<sup>2</sup> + 2·x·3 + 3<sup>2</sup> = x<sup>2</sup> + 6x + 9."],
+  ["Khai triển (2x − 1)<sup>2</sup>.","4x<sup>2</sup> − 4x + 1","4x<sup>2</sup> − 1","2x<sup>2</sup> − 4x + 1","4x<sup>2</sup> − 2x + 1","(2x)<sup>2</sup> − 2·2x·1 + 1<sup>2</sup> = 4x<sup>2</sup> − 4x + 1."],
+  ["Phân tích x<sup>2</sup> − 16 thành nhân tử.","(x − 4)(x + 4)","(x − 4)<sup>2</sup>","(x − 8)(x + 8)","(x − 2)(x + 8)","x<sup>2</sup> − 4<sup>2</sup> = (x − 4)(x + 4)."],
+  ["Tính nhanh 51<sup>2</sup> − 49<sup>2</sup>.","200","4","100","2","(51 − 49)(51 + 49) = 2·100 = 200."],
+  ["Biểu thức x<sup>2</sup> − 10x + 25 bằng biểu thức nào?","(x − 5)<sup>2</sup>","(x + 5)<sup>2</sup>","(x − 5)(x + 5)","(x − 25)<sup>2</sup>","x<sup>2</sup> − 2·x·5 + 5<sup>2</sup> = (x − 5)<sup>2</sup>."],
+  ]},
+{ ma:"l8-pythagore", lop:8, ten:"Định lí Pythagore",
+  nho:"<p>Tam giác <b>vuông</b>: bình phương cạnh huyền bằng tổng bình phương hai cạnh góc vuông.</p><p>c<sup>2</sup> = a<sup>2</sup> + b<sup>2</sup> (c là cạnh huyền, cạnh dài nhất)</p><p>Ví dụ: hai cạnh góc vuông là 3 và 4 thì c<sup>2</sup> = 9 + 16 = 25, nên c = 5.</p>",
+  cau:[
+  ["Hai cạnh góc vuông dài 6 cm và 8 cm. Cạnh huyền dài bao nhiêu?","10 cm","14 cm","100 cm","12 cm","6<sup>2</sup> + 8<sup>2</sup> = 36 + 64 = 100 = 10<sup>2</sup>."],
+  ["Cạnh huyền 13 cm, một cạnh góc vuông 5 cm. Cạnh còn lại dài bao nhiêu?","12 cm","8 cm","18 cm","144 cm","13<sup>2</sup> − 5<sup>2</sup> = 169 − 25 = 144 = 12<sup>2</sup>."],
+  ["Bộ ba số nào là độ dài ba cạnh của tam giác vuông?","9; 12; 15","4; 5; 6","5; 6; 7","7; 8; 9","9<sup>2</sup> + 12<sup>2</sup> = 81 + 144 = 225 = 15<sup>2</sup>."],
+  ["Thang dài 5 m dựa vào tường, chân thang cách tường 3 m. Đầu thang cao bao nhiêu mét?","4 m","2 m","8 m","16 m","Chiều cao bình phương = 5<sup>2</sup> − 3<sup>2</sup> = 16, nên cao 4 m."],
+  ["Hình chữ nhật dài 15 cm, rộng 8 cm. Đường chéo dài bao nhiêu?","17 cm","23 cm","7 cm","289 cm","15<sup>2</sup> + 8<sup>2</sup> = 225 + 64 = 289 = 17<sup>2</sup>."],
+  ]},
+{ ma:"l9-he-phuong-trinh", lop:9, ten:"Hệ hai phương trình bậc nhất",
+  nho:"<p><b>Phương pháp thế:</b> rút một ẩn từ một phương trình rồi thay vào phương trình kia.</p><p><b>Cộng đại số:</b> cộng hoặc trừ hai phương trình để mất một ẩn.</p><p>Ví dụ: x + y = 5 và x − y = 1. Cộng lại được 2x = 6, nên x = 3 và y = 2.</p>",
+  cau:[
+  ["Giải hệ: x + y = 7 và x − y = 3.","x = 5; y = 2","x = 2; y = 5","x = 4; y = 3","x = 10; y = −3","Cộng hai phương trình: 2x = 10, x = 5, suy ra y = 2."],
+  ["Giải hệ: y = 2x và x + y = 9.","x = 3; y = 6","x = 6; y = 3","x = 4; y = 5","x = 2; y = 7","Thế y = 2x: x + 2x = 9, x = 3, y = 6."],
+  ["Giải hệ: 2x + y = 8 và x + y = 5.","x = 3; y = 2","x = 2; y = 3","x = 1; y = 6","x = 4; y = 1","Trừ hai phương trình: x = 3, suy ra y = 5 − 3 = 2."],
+  ["Cặp số (1; −2) là nghiệm của phương trình nào?","3x + y = 1","x + y = 3","2x − y = 0","x − 2y = −3","Thay x = 1, y = −2: 3·1 + (−2) = 1, đúng."],
+  ["Vừa gà vừa chó có 10 con, đếm được 28 chân. Có bao nhiêu con chó?","4","6","7","3","Gọi x là số gà, y là số chó: x + y = 10 và 2x + 4y = 28. Suy ra 2y = 8, y = 4."],
+  ]},
+{ ma:"l9-can-bac-hai", lop:9, ten:"Căn bậc hai",
+  nho:"<p>Số dương a có hai căn bậc hai là √a và −√a.</p><p>√(a·b) = √a·√b với a, b không âm.</p><p>√(a<sup>2</sup>) = |a|.</p><p>Ví dụ: √12 = √(4·3) = 2√3.</p>",
+  cau:[
+  ["Các căn bậc hai của 49 là số nào?","7 và −7","Chỉ có 7","Chỉ có −7","24,5","7<sup>2</sup> = 49 và (−7)<sup>2</sup> = 49."],
+  ["Rút gọn √50.","5√2","2√5","25√2","10√5","√50 = √(25·2) = 5√2."],
+  ["Tính √((−3)<sup>2</sup>).","3","−3","9","−9","√((−3)<sup>2</sup>) = |−3| = 3."],
+  ["Tính √2·√18.","6","√20","36","9","√2·√18 = √36 = 6."],
+  ["Rút gọn 3√5 + 2√5 − √5.","4√5","5√5","4√15","5","(3 + 2 − 1)√5 = 4√5."],
+  ]},
+];
+/* ================= HẾT PHẦN THẦY CÔ SỬA ================= */
+{
+const $ = i => document.getElementById(i);
+const doc = k => { try { return localStorage.getItem(k) || "" } catch { return "" } };
+const ghi = (k, v) => { try { localStorage.setItem(k, v) } catch {} };
+let lop = +doc("toan-lop") || 6, bai = null, de = [], chon = [], xong = false;
+
+const tron = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] } return a };
+const soDung = () => chon.filter(c => c === 1).length;   // vị trí 1 trong dữ liệu = đáp án đúng
+
+function veDanhSach() {
+  $("lop").innerHTML = [6, 7, 8, 9].map(l => `<button data-l="${l}" aria-pressed="${l === lop}">Lớp ${l}</button>`).join("");
+  $("ds").innerHTML = BAI.filter(b => b.lop === lop).map(b => {
+    const d = doc("toan-" + b.ma);
+    return `<button data-m="${b.ma}"><b>${b.ten}</b>${b.cau.length} câu${d ? `, điểm cao nhất ${+d}/10` : ""}</button>`;
+  }).join("");
+}
+function veBai() {
+  $("tua").textContent = bai.ten;
+  $("nho").innerHTML = bai.nho;
+  $("cau").innerHTML = bai.cau.map((c, i) => `<div class="box"><fieldset><legend>Câu ${i + 1}. ${c[0]}</legend><div class="ops">${
+    de[i].map(k => {
+      const kieu = !xong ? "" : k === 1 ? "dung" : k === chon[i] ? "sai" : "";
+      return `<label class="${kieu}"><input type="radio" name="c${i}" id="c${i}-${k}" value="${k}"${chon[i] === k ? " checked" : ""}${xong ? " disabled" : ""}><span>${c[k]}</span>${kieu ? `<em>${kieu === "dung" ? "Đúng" : "Em chọn"}</em>` : ""}</label>`;
+    }).join("")}</div></fieldset>${xong ? `<p><b>Lời giải:</b> ${c[5]}</p>` : ""}</div>`).join("");
+  $("nop").hidden = xong; $("kq").hidden = !xong; $("nhac").textContent = $("tin").textContent = "";
+  if (xong) {
+    const n = bai.cau.length, d = soDung();
+    $("diem").textContent = diem() + "/10";
+    $("loi").textContent = `Em làm đúng ${d}/${n} câu. ` + (d === n ? "Rất tốt!" : "Xem lời giải bên dưới rồi thử làm lại nhé.");
+  }
+}
+const diem = () => Math.round(soDung() / bai.cau.length * 100) / 10;
+function batDau() {
+  de = bai.cau.map(() => tron([1, 2, 3, 4])); chon = bai.cau.map(() => 0); xong = false; veBai();
+}
+function theoLink() {
+  const b = BAI.find(x => x.ma === location.hash.slice(1));
+  if (b && b === bai) return;
+  bai = b || null;
+  $("chon").hidden = !!bai; $("bai").hidden = !bai;
+  if (bai) { lop = bai.lop; batDau(); } else veDanhSach();
+  scrollTo(0, 0);
+}
+$("ten").value = doc("toan-ten");
+$("ten").oninput = e => ghi("toan-ten", e.target.value);
+$("lop").onclick = e => { const l = e.target.dataset.l; if (l) { lop = +l; ghi("toan-lop", l); veDanhSach(); $("lop").querySelector("[aria-pressed=true]").focus() } };
+$("ds").onclick = e => { const b = e.target.closest("button"); if (b) { location.hash = b.dataset.m } };
+$("ve").onclick = () => { location.hash = "danh-sach" };
+$("lai").onclick = () => { batDau(); $("tua").focus() };
+$("cau").onchange = e => { chon[+e.target.name.slice(1)] = +e.target.value; $("nhac").textContent = "" };
+$("de").onsubmit = e => {
+  e.preventDefault();
+  if (xong) return;
+  if (!$("ten").value.trim()) { $("nhac").textContent = "Em điền họ tên ở đầu trang trước khi nộp nhé."; $("ten").focus(); return }
+  const thieu = chon.map((c, i) => c ? 0 : i + 1).filter(Boolean);
+  if (thieu.length) { $("nhac").textContent = "Em chưa làm câu " + thieu.join(", ") + "."; return }
+  xong = true; veBai();
+  if (diem() >= +doc("toan-" + bai.ma)) ghi("toan-" + bai.ma, diem());
+  $("kq").scrollIntoView({ block: "center" }); $("kq").focus({ preventScroll: true });
+};
+$("chep").onclick = async () => {
+  const t = `${$("ten").value.trim()} | Lớp ${bai.lop} | ${bai.ten} | ${diem()}/10 | ${new Date().toLocaleString("vi-VN")}`;
+  try { await navigator.clipboard.writeText(t); $("tin").textContent = "Đã sao chép. Em mở Zalo và dán gửi thầy cô." }
+  catch { $("tin").textContent = "Em chụp màn hình hoặc chép dòng này: " + t }
+};
+addEventListener("hashchange", theoLink);
+window.claude?.hot?.snapshot(() => ({ ma: bai?.ma, de, chon, xong }));
+const mo = d => {
+  theoLink();
+  if (d?.ma && bai?.ma === d.ma && d.de?.length === bai.cau.length) { ({ de, chon, xong } = d); veBai() }
+};
+window.claude?.hot?.ready ? window.claude.hot.ready(mo) : mo(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>
